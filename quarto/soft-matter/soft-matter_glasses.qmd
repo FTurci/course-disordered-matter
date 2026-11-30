@@ -291,7 +291,7 @@ The starting point is again the cage picture. Thanks to the separation of timesc
 
 The theory rests on one **postulate**, the *kinetic constraint*: an immobile region can relax only if a neighbouring region is mobile. Mobility *facilitates* further mobility [@garrahan2003coarse]. This is the counterpart of the postulate on $s^*$ in the Adam-Gibbs model.
 
-The slowdown then comes from the way relaxation propagates. Excitations are typically a distance $\ell\sim c^{-1/d_f}=e^{J/(d_f k_BT)}$ apart, where $d_f$ is a fractal dimension. To relax a region, mobility has to be brought there over a distance $\ell$ through a chain of facilitated moves. Because of the constraint this chain is **hierarchical**: to move further, the system must first create intermediate excitations, then remove them. For the simplest constrained models (such as the East model) the resulting energy barrier grows only logarithmically with distance [@sollich1999glassy],
+The slowdown then comes from the way relaxation propagates. Excitations are typically a distance $\ell\sim c^{-1/d_f}=e^{J/(d_f k_BT)}$ apart, where $d_f$ is a fractal dimension. To relax a region, mobility has to be brought there over a distance $\ell$ through a chain of facilitated moves. Because of the constraint this chain is **hierarchical**: to move further, the system must first create intermediate excitations, then remove them. In the simplest constrained models the resulting energy barrier grows only logarithmically with distance [@sollich1999glassy],
 
 $$
 \Delta E(\ell)\simeq\gamma\,J\ln\ell ,
