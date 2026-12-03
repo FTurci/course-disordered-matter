@@ -15,8 +15,6 @@ pyodide:
     - matplotlib
     - scipy
     - pandas
-resources:
-  - data/trajectories
 ---
 ## Introduction
 
@@ -110,15 +108,7 @@ Time is provided in seconds and the angle `theta` is in radians. All distances a
 
 depending on the experiment. Download the data and save it somewhere to access with Spyder or Noteable.
 
-The code cells on this page also run directly in your browser, with all the trajectory files already loaded: press *Run Code* on each cell, in order.
-
-```{pyodide}
-#| echo: false
-#| autorun: true
-import os
-os.chdir("data/trajectories")
-```
-
+The code cells on this page also run directly in your browser, reading the trajectory files from the course repository on GitHub: press *Run Code* on each cell, in order. If you run the code in Noteable or Spyder on the downloaded files, set `DATA = ""` (or the path of your data folder) instead.
 
 
 Load the data (choose a trajectory number, TrajNum, different from that of your neighbours):
@@ -126,10 +116,12 @@ Load the data (choose a trajectory number, TrajNum, different from that of your 
 ```{pyodide}
 import pandas as pd
 
+DATA = "https://raw.githubusercontent.com/FTurci/course-disordered-matter/main/quarto/experimental/data/trajectories/"
+
 TrajNum = 25
 
 traj = pd.read_csv(
-    f"data{TrajNum}.txt",
+    DATA + f"data{TrajNum}.txt",
     sep=r"\s+",
     header=None,
     names=[
@@ -775,7 +767,7 @@ all_msd = []
 for num in trajectory_numbers:
 
     traj = pd.read_csv(
-        f"data{num}.txt",
+        DATA + f"data{num}.txt",
         sep=r"\s+",
         header=None,
         names=[
