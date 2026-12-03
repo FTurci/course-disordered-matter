@@ -3,12 +3,20 @@ title: "From individual trajectories to Experimental Diffusion coefficients"
 subtitle: "Microscopy Analysis of Brownian trajectories"
 author: "Dr. Alexis Darras"
 format:
-  html:
+  live-html:
     toc: true
     number-sections: true
   pdf:
     toc: true
     number-sections: true
+pyodide:
+  packages:
+    - numpy
+    - matplotlib
+    - scipy
+    - pandas
+resources:
+  - data/trajectories
 ---
 ## Introduction
 
@@ -102,9 +110,20 @@ Time is provided in seconds and the angle `theta` is in radians. All distances a
 
 depending on the experiment. Download the data and save it somewhere to access with Spyder or Noteable.
 
+The code cells on this page also run directly in your browser, with all the trajectory files already loaded: press *Run Code* on each cell, in order.
+
+```{pyodide}
+#| echo: false
+#| autorun: true
+import os
+os.chdir("data/trajectories")
+```
+
+
+
 Load the data (choose a trajectory number, TrajNum, different from that of your neighbours):
 
-```python
+```{pyodide}
 import pandas as pd
 
 TrajNum = 25
@@ -140,7 +159,7 @@ Questions:
 
 Before calculating any quantity, always inspect the raw trajectories.
 
-```python
+```{pyodide}
 import matplotlib.pyplot as plt
 
 plt.figure(figsize=(6,6))
@@ -165,7 +184,7 @@ Observe the trajectory.
 
 The next step is to visualize the coordinates as functions of time.
 
-```python
+```{pyodide}
 fig, ax = plt.subplots(
     2,
     1,
@@ -209,13 +228,13 @@ Diffusion is characterised by displacements over a given lag time.
 
 Choose a lag:
 
-```python
+```{pyodide}
 tau = 10
 ```
 
 and compute
 
-```python
+```{pyodide}
 import numpy as np
 
 x = traj["x"].values
@@ -233,7 +252,7 @@ These quantities represent particle displacements over a time interval correspon
 
 Plot the distribution of horizontal displacements.
 
-```python
+```{pyodide}
 plt.figure(figsize=(6,4))
 
 plt.hist(
@@ -250,7 +269,7 @@ plt.show()
 
 Repeat for
 
-```python
+```{pyodide}
 dy
 ```
 
@@ -282,7 +301,7 @@ $$
 
 Define a function to compute it.
 
-```python
+```{pyodide}
 import numpy as np
 
 def MSD(x, y, maxlag):
@@ -303,7 +322,7 @@ def MSD(x, y, maxlag):
 
 Compute the MSD:
 
-```python
+```{pyodide}
 msd = MSD(
     x,
     y,
@@ -315,7 +334,7 @@ msd = MSD(
 
 ## Visualizing the MSD
 
-```python
+```{pyodide}
 lags = np.arange(1, len(msd) + 1)
 #in physical units
 dt = np.mean(
@@ -356,7 +375,7 @@ Do the data appear compatible with a linear dependence?
 
 Fit the initial part of the MSD.
 
-```python
+```{pyodide}
 from scipy.stats import linregress
 
 MaxLagFit=50
@@ -373,7 +392,7 @@ print("Diffusion coefficient =", D)
 
 Visualize the fit.
 
-```python
+```{pyodide}
 plt.figure(figsize=(6,4))
 
 plt.plot(
@@ -410,7 +429,7 @@ A useful diagnostic tool is a log-log plot.
 
 If we assume that the relationship is indeed linear, we should have
 
-```python
+```{pyodide}
 #let's now use this shortcut
 tau=lags*dt
 
@@ -452,7 +471,7 @@ plt.show()
 
 
 But we can also let the slope be freely adjusted:
-```python
+```{pyodide}
 # Let's use this shortcut
 tau = lags * dt
 
@@ -560,7 +579,7 @@ As the lag time increases, this overlap becomes increasingly significant.
 
 Our previous implementation used all possible displacements for each lag:
 
-```python
+```{pyodide}
 def MSD_overlap(x, y, maxlag):
 
     msd = []
@@ -585,7 +604,7 @@ To reduce correlations between measurements, we can instead use only independent
 
 For each lag time, we select displacements separated by at least that lag:
 
-```python
+```{pyodide}
 def MSD_nonoverlap(x, y, maxlag):
 
     msd = []
@@ -617,7 +636,7 @@ def MSD_nonoverlap(x, y, maxlag):
 
 Calculate both MSD estimates:
 
-```python
+```{pyodide}
 msd_overlap = MSD_overlap(
     x,
     y,
@@ -633,7 +652,7 @@ msd_nonoverlap = MSD_nonoverlap(
 
 Compare the results:
 
-```python
+```{pyodide}
 lags = np.arange(
     1,
     len(msd_overlap)+1
@@ -744,13 +763,13 @@ By analysing several particles and averaging their results, we can obtain more r
 
 Select a set of trajectories:
 
-```python
+```{pyodide}
 trajectory_numbers = range(1,92)
 ```
 
 Calculate the MSD for each particle:
 
-```python
+```{pyodide}
 all_msd = []
 
 for num in trajectory_numbers:
@@ -782,7 +801,7 @@ all_msd = np.array(all_msd)
 
 Calculate the ensemble average:
 
-```python
+```{pyodide}
 mean_msd = np.nanmean(
     all_msd,
     axis=0
@@ -796,7 +815,7 @@ std_msd = np.nanstd(
 
 Visualize the result:
 
-```python
+```{pyodide}
 lags = np.arange(
     1,
     len(mean_msd)+1
@@ -896,7 +915,7 @@ The previous blocks of code silently converted the lag values from numbers of fr
 
 For a constant time frame, this can be done by determining the time interval between two frames:
 
-```python
+```{pyodide}
 dt = np.mean(
     np.diff(traj["time"])
 )
@@ -904,7 +923,7 @@ dt = np.mean(
 
 Convert lag numbers into physical lag times simply reads:
 
-```python
+```{pyodide}
 tau = lags * dt
 ```
 
@@ -922,7 +941,7 @@ Inspect your MSD curve and choose an appropriate fitting region.
 
 For example:
 
-```python
+```{pyodide}
 fit_mask = (
     (tau >= 0.0)
     &
@@ -938,7 +957,7 @@ You may need to adjust these limits depending on your data.
 
 Perform a linear regression on the logarithms, once for normal diffusion ($\alpha=1$) and once taking into account possible anomaly:
 
-```python
+```{pyodide}
 # Unconstrained fit
 log_t = np.log10(
     tau[fit_mask]
@@ -1010,7 +1029,7 @@ print(
 
 ## Visualizing the Fit
 
-```python
+```{pyodide}
 plt.figure(figsize=(6,4))
 
 plt.loglog(

@@ -3,12 +3,20 @@ title: "From Brownian Motion to Experimental Diffusion Measurements"
 subtitle: "Microscopy Analysis of Diffusing Magnetic Colloidal Chains"
 author: "Dr. Alexis Darras"
 format:
-  html:
+  live-html:
     toc: true
     number-sections: true
   pdf:
     toc: true
     number-sections: true
+pyodide:
+  packages:
+    - numpy
+    - matplotlib
+    - scipy
+    - scikit-image
+resources:
+  - data/chain
 ---
 
 In this lecture, we will explore how to extract the diffusion coefficient from the collective motion of magnetic colloids. The lecture is based on the article below:
@@ -268,6 +276,17 @@ At the end of this practical you should be able to:
 
 **Data folder:** [Download the images of diffusing chain](https://uob-my.sharepoint.com/:f:/g/personal/ln25672_bristol_ac_uk/IgCmyFGM6jKiTLlppz-P9CyZAfrjL7sD8A6BGo1aKYhCpvo?e=ejerf6)
 
+The code cells on this page run directly in your browser, on every tenth image of the sequence: press *Run Code* on each cell, in order. You can also download the full data and run the same code in Noteable or Spyder.
+
+```{pyodide}
+#| echo: false
+#| autorun: true
+import os
+os.chdir("data/chain")
+```
+
+
+
 Those pictures were taken at a frame rate of 1 frame per second, and that the resolution is of 5.4 pixel per micron. The magnetic field is removed at teh time the 10th image is taken.
 
 The images are named
@@ -281,7 +300,7 @@ image610.jpg
 
 The first task is simply to inspect the data. Create a python script in Noteable or spyder, and use the following commands:
 
-```python
+```{pyodide}
 from skimage.io import imread
 import matplotlib.pyplot as plt
 
@@ -306,7 +325,7 @@ Questions:
 
 Repeat the procedure for several times in the experiment:
 
-```python
+```{pyodide}
 for frame in range(10,50,10):
     image = imread(f"image{frame}.jpg")
 
@@ -329,7 +348,7 @@ The notebook uses Otsu thresholding.
 
 For a single image:
 
-```python
+```{pyodide}
 from skimage.filters import threshold_otsu
 import numpy as np
 
@@ -347,7 +366,7 @@ binary = image > threshold
 
 Display both images side-by-side:
 
-```python
+```{pyodide}
 fig, ax = plt.subplots(1,2,figsize=(10,4))
 
 ax[0].imshow(image,cmap="gray")
@@ -385,13 +404,13 @@ To obtain a concentration profile we average along the vertical direction.
 
 The notebook performs
 
-```python
+```{pyodide}
 profile = binary.mean(axis=0)
 ```
 
 Let us visualize this profile.
 
-```python
+```{pyodide}
 import numpy as np
 
 x = np.arange(len(profile))
@@ -418,7 +437,7 @@ Questions:
 
 Repeat the profile extraction for several times.
 
-```python
+```{pyodide}
 frames = range(10,50,10)
 
 plt.figure(figsize=(7,5))
@@ -474,7 +493,7 @@ $$
 
 In the notebook, use:
 
-```python
+```{pyodide}
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
@@ -493,7 +512,7 @@ popt, pcov = curve_fit(
 
 After fitting a profile, visualize the result.
 
-```python
+```{pyodide}
 plt.figure(figsize=(6,4))
 
 plt.plot(x, profile, "ko", label="Data")
@@ -521,7 +540,7 @@ The fitting parameter controlling the width is converted into a Full Width at Ha
 
 With the notebook, compute
 
-```python
+```{pyodide}
 pxlperum=5.4
 c = popt[2]
 FWHM = c*2*np.sqrt(np.log(2))/pxlperum
@@ -534,7 +553,7 @@ Use the following script to automatically extract one width for every image of t
 
 To inspect the results:
 
-```python
+```{pyodide}
 fps=1
 step=10
 frames=range(10,600,10)
@@ -640,7 +659,7 @@ where:
 
 The parameter of interest is
 
-```python
+```{pyodide}
 print("D  =", D, " µm^2/s")
 ```
 
