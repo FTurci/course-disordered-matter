@@ -160,6 +160,7 @@ plt.plot(traj["x"], traj["y"],lw=1)
 plt.ylabel("y")
 plt.xlabel("x")
 plt.axis("equal")
+plt.show()
 ```
 
 ### Discussion
